@@ -7,7 +7,7 @@
 ## Completed Tasks
 
 ### TASK-001: Initial Architecture Audit, Backup & Multi-Agent Workflow Setup
-- **Status**: `READY_FOR_REVIEW` (Pending ChatGPT review)
+- **Status**: `ACCEPTED` (Reviewed by ChatGPT)
 - **Objective**: Inspect existing codebase, hardware/environment constraints, and sibling scripts without modifying application code; create a clean pre-workflow backup; initialize Git and create the 5 core governance documentation files.
 - **Files Affected**:
   - Added: `.gitignore`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `TASKS.md`, `CHANGELOG.md`, `AGENT_HANDOFF.md`
@@ -20,17 +20,22 @@
   - [x] Zero application code modifications made during audit.
   - [x] Git repository initialized with baseline commit and clean status.
 
+### TASK-002: Baseline Test Harness & Fix `test_e2e_pipeline.py`
+- **Status**: `READY_FOR_REVIEW` (Branch `feat/task-002-test-harness`)
+- **Objective**: Establish a lightweight, offline, repeatable `unittest` suite covering moment detection/scoring, timestamp handling, subtitle generation, video rendering, quality control, and pipeline error handling (with mocked expensive/network components plus a separate genuine local render smoke test), and fix `test_e2e_pipeline.py` to reference `sample_stream.mp4` and output to a local `processing/e2e_test` directory instead of Desktop.
+- **Files Affected**:
+  - Modified: `test_e2e_pipeline.py`, `TASKS.md`, `CHANGELOG.md`, `AGENT_HANDOFF.md`
+  - Added: `tests/__init__.py`, `tests/test_audio_and_transcriber.py`, `tests/test_moment_detector.py`, `tests/test_subtitle_gen.py`, `tests/test_video_editor.py`, `tests/test_quality_control.py`, `tests/test_pipeline.py`, `tests/test_smoke_render.py`
+  - Application code (`app/*.py`) modified: **None**
+- **Acceptance Criteria**:
+  - [x] Offline `unittest` suite passes in `.venv` within memory limits (`56.7 MB` RSS across 38 tests).
+  - [x] Separate genuine local rendering + QC smoke test (`tests/test_smoke_render.py`) passes on `sample_stream.mp4` (`h264_amf`, `1080x1920`, `aac`).
+  - [x] `test_e2e_pipeline.py` runs offline on `sample_stream.mp4` (no `test_slice.mp4` reference, no livestream download) and passes `QualityControl.verify_clip` (`243.4 MB` final RSS).
+  - [x] Existing clipping architecture and scoring algorithm remain unmodified.
+
 ---
 
 ## Backlog (Prioritized Candidates — Do Not Implement Until Scoped & Approved)
-
-### TASK-002: Baseline Test Harness & Fix `test_e2e_pipeline.py`
-- **Status**: `PROPOSED`
-- **Objective**: Establish a lightweight, offline, repeatable `unittest`/`pytest` suite covering pure logic (`AudioAnalyzer.analyze_audio`, `MomentDetector.score_candidate` & `is_duplicate`, `SubtitleGenerator.generate_ass`, `VideoEditor._build_filtergraph` & `_escape_ass_path`, `QualityControl.verify_clip`) and fix `test_e2e_pipeline.py` to reference `sample_stream.mp4` (or a CLI path) and output to a local test directory instead of Desktop.
-- **Files Affected**: `test_e2e_pipeline.py`, new `tests/` directory, `requirements.txt` (optional/pinning).
-- **Acceptance Criteria**:
-  - All unit tests pass offline in `.venv` within memory limits (< 500 MB RSS).
-  - `test_e2e_pipeline.py` runs end-to-end on `sample_stream.mp4` and passes `QualityControl.verify_clip`.
 
 ### TASK-003: Fix ASS Subtitle Offset Desync in `_process_segment_window`
 - **Status**: `PROPOSED`

@@ -4,6 +4,25 @@ All notable changes to the **Autonomous AI Live Stream Clipping System** are doc
 
 ---
 
+## [1.0.2-tests] - 2026-12-02 (`TASK-002` Offline Test Foundation)
+
+### Added
+- Offline `unittest` suite under `tests/`:
+  - `tests/__init__.py`
+  - `tests/test_audio_and_transcriber.py` (AudioAnalyzer, mocked SpeechTranscriber, VisualAnalyzer missing-file, mocked StreamCapture)
+  - `tests/test_moment_detector.py` (100-point scoring matrix, metadata generation, overlap deduplication)
+  - `tests/test_subtitle_gen.py` (ASS timestamp formatting, offset shifting/clamping, word grouping, scale pop, watermark handling)
+  - `tests/test_video_editor.py` (Windows ASS path escaping, Layout A/B filtergraphs, mocked `h264_amf` -> `libx264` fallback)
+  - `tests/test_quality_control.py` (FFprobe pass/fail checks and missing-video contact sheet handling)
+  - `tests/test_pipeline.py` (windowing, cleanup, and offline/live abort & error handling)
+  - `tests/test_smoke_render.py` (separate genuine local FFmpeg render + QC smoke test against `sample_stream.mp4`)
+
+### Changed
+- Fixed `test_e2e_pipeline.py` to target local `sample_stream.mp4` (removing nonexistent `test_slice.mp4` and hardcoded user paths), resolve FFmpeg binaries dynamically, output to local `processing/e2e_test/`, report RSS memory usage, and return explicit exit codes (`0` pass / `1` fail).
+- **No `app/*.py` clipping logic or scoring algorithm was modified.**
+
+---
+
 ## [1.0.1-audit] - 2026-12-01 (Workflow Initialization & Baseline Audit)
 
 ### Added
