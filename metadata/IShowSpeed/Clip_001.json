@@ -1,0 +1,27 @@
+{
+  "title": "What time is right now",
+  "description": "IShowSpeed live stream clip at timestamp 0:00.\n\nTranscript snippet:\n\"What time is right now? I think I might gotta go to sleep don't know Does it have to be 2 a. M or no? No, I don't it chat it doesn't have to be 2 a.m It does are a bit I'm not the sleep. I'm not the g...\"\n\nAI Moment Score: 75.2/100\nSelection Reason: Selected (Score: 75.2/100) due to intense emotional reaction/volume peak, engaging opening hook in opening seconds, clear streamer facecam reactions.\n\n#Shorts #Livestream #IShowSpeed #ViralMoments",
+  "hashtags": [
+    "#Shorts",
+    "#Gaming",
+    "#IShowSpeed",
+    "#LiveStream",
+    "#Viral"
+  ],
+  "streamer_name": "IShowSpeed",
+  "start_time_sec": 0.0,
+  "ai_score": 75.2,
+  "selection_reason": "Selected (Score: 75.2/100) due to intense emotional reaction/volume peak, engaging opening hook in opening seconds, clear streamer facecam reactions.",
+  "technical_qc": {
+    "file": "C:\\Users\\Harsh\\Desktop\\AI_Clips\\IShowSpeed\\Clip_001.mp4",
+    "passed": true,
+    "errors": [],
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1080,
+    "height": 1920,
+    "duration": 30.0,
+    "file_size_bytes": 23230212
+  },
+  "output_file": "C:\\Users\\Harsh\\Desktop\\AI_Clips\\IShowSpeed\\Clip_001.mp4"
+}

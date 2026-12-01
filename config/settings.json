@@ -1,0 +1,71 @@
+{
+  "system": {
+    "project_name": "Autonomous AI Live Stream Clipping System",
+    "version": "1.0.0",
+    "environment": "Windows",
+    "cpu": "AMD Ryzen 5 5500U",
+    "gpu": "AMD Radeon Graphics (APU)",
+    "preferred_video_encoder": "h264_amf",
+    "fallback_video_encoder": "libx264",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "ffmpeg_path": "C:\\Users\\Harsh\\AppData\\Local\\Programs\\ffmpeg\\ffmpeg.exe",
+    "ffprobe_path": "C:\\Users\\Harsh\\AppData\\Local\\Programs\\ffmpeg\\ffprobe.exe"
+  },
+  "video": {
+    "target_width": 1080,
+    "target_height": 1920,
+    "target_aspect": "9:16",
+    "target_fps": 30,
+    "background_blur": "boxblur=25:2",
+    "background_brightness": -0.15,
+    "top_area_height": 480,
+    "bottom_area_height": 1440,
+    "facecam_target_width": 620,
+    "facecam_target_height": 480
+  },
+  "subtitles": {
+    "font_name": "Impact",
+    "font_size": 70,
+    "primary_color": "&H00FFFFFF",
+    "highlight_color": "&H0000E5FF",
+    "outline_color": "&H00000000",
+    "outline_width": 6,
+    "shadow_depth": 3,
+    "vertical_margin": 580,
+    "alignment": 2,
+    "words_per_group": 4
+  },
+  "analysis": {
+    "whisper_model": "tiny",
+    "whisper_device": "cpu",
+    "whisper_compute_type": "int8",
+    "whisper_cpu_threads": 4,
+    "visual_sample_fps": 1.0,
+    "segment_duration_sec": 30,
+    "segment_overlap_sec": 5,
+    "min_clip_duration_sec": 20,
+    "preferred_clip_duration_sec": 35,
+    "max_clip_duration_sec": 60,
+    "exceptional_clip_duration_sec": 90,
+    "min_ai_score": 65.0,
+    "weights": {
+      "emotional_reaction": 20,
+      "entertainment_value": 20,
+      "surprising_moment": 15,
+      "storytelling_context": 15,
+      "audio_intensity": 10,
+      "visual_interest": 10,
+      "strong_hook": 10
+    }
+  },
+  "storage": {
+    "min_free_disk_gb": 10.0,
+    "recordings_dir": "recordings",
+    "processing_dir": "processing",
+    "output_dir": "C:\\Users\\Harsh\\Desktop\\AI_Clips",
+    "metadata_dir": "metadata",
+    "reports_dir": "reports",
+    "logs_dir": "logs"
+  }
+}

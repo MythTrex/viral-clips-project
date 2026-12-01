@@ -1,0 +1,28 @@
+{
+  "title": "IShowSpeed Spots UFO in GTA 6!",
+  "description": "IShowSpeed discovers a real UFO flying in the Vice City night sky! 'Oh my god UFO! UFO! Follow the blue light!'\n\nStreamer: IShowSpeed\nGame: Grand Theft Auto VI\nStream Timestamp: *00:30:10-00:30:52\n\n#Shorts #IShowSpeed #GTA6 #EasterEgg #UFO #Viral",
+  "hashtags": [
+    "#Shorts",
+    "#IShowSpeed",
+    "#GTA6",
+    "#EasterEgg",
+    "#UFO",
+    "#Viral"
+  ],
+  "streamer_name": "IShowSpeed",
+  "stream_timestamp": "*00:30:10-00:30:52",
+  "ai_score": 92.5,
+  "category": "EasterEgg",
+  "technical_qc": {
+    "file": "C:\\Users\\Harsh\\Desktop\\AI_Clips\\IShowSpeed\\Clip_002.mp4",
+    "passed": true,
+    "errors": [],
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "width": 1080,
+    "height": 1920,
+    "duration": 42.0,
+    "file_size_bytes": 32515555
+  },
+  "output_file": "C:\\Users\\Harsh\\Desktop\\AI_Clips\\IShowSpeed\\Clip_002.mp4"
+}
